@@ -1,0 +1,7 @@
+{
+  "name": "wdashcam",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
