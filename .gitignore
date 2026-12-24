@@ -29,3 +29,8 @@ yarn-error.log*
 
 # Optional eslint cache
 .eslintcache
+
+# Cypress output
+cypress/downloads
+cypress/screenshots
+cypress/videos

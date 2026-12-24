@@ -1,0 +1,25 @@
+/* Tab bar adapted from BackgroundTabs: https://ionic-vue-components.web.app/ */
+ion-tab-bar {
+  --border: 0px !important;
+  /* The safe area is padding inside the bar, so add it to keep 70px for the buttons. */
+  height: calc(70px + var(--ion-safe-area-bottom, 0px));
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+ion-tab-bar ion-tab-button {
+  transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* White in light mode, as in the original; follows the theme in dark mode. */
+  --background: var(--ion-background-color, #fff);
+  --color: #a7a7a7 !important;
+}
+
+ion-tab-bar ion-tab-button.tab-selected {
+  --background: var(--ion-color-primary);
+  --color: #fff !important;
+  --color-focused: #fff;
+  --color-selected: #fff;
+}
+
+ion-tab-bar ion-tab-button ion-label {
+  letter-spacing: 0.5px;
+}

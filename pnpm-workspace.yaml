@@ -1,0 +1,9 @@
+allowBuilds:
+  core-js: false
+  cypress: true
+overrides:
+  # domutils <4.1.0 is vulnerable; html-react-parser 6 is the first line that uses domutils 4.
+  # Remove once @stencil/react-output-target depends on it directly.
+  '@stencil/react-output-target>html-react-parser': ^6.1.13
+  # workbox-build pins glob 11, which has advisories.
+  'workbox-build>glob': ^15.0.10

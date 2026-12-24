@@ -1,4 +1,4 @@
-import { Redirect, Route } from 'react-router-dom';
+import { Navigate, Route } from 'react-router-dom';
 import {
   IonApp,
   IonIcon,
@@ -10,10 +10,11 @@ import {
   setupIonicReact
 } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import {  ellipseOutline, phonePortraitOutline, playCircleOutline, recordingOutline, settingsOutline } from 'ionicons/icons';
-import Tab1 from './pages/Tab1';
-import Tab2 from './pages/Tab2';
-import Tab3 from './pages/Tab3';
+import { cameraOutline, playCircleOutline, settingsOutline } from 'ionicons/icons';
+import InstallPrompt from './components/InstallPrompt';
+import GalleryPage from './pages/GalleryPage';
+import RecordPage from './pages/RecordPage';
+import SettingsPage from './pages/SettingsPage';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -44,6 +45,7 @@ import '@ionic/react/css/palettes/dark.system.css';
 
 /* Theme variables */
 import './theme/variables.css';
+import './theme/tabs.css';
 
 setupIonicReact();
 
@@ -52,23 +54,15 @@ const App: React.FC = () => (
     <IonReactRouter>
       <IonTabs>
         <IonRouterOutlet>
-          <Route exact path="/record">
-            <Tab1 />
-          </Route>
-          <Route exact path="/gallery">
-            <Tab2 />
-          </Route>
-          <Route path="/settings">
-            <Tab3 />
-          </Route>
-          <Route exact path="/">
-            <Redirect to="/record" />
-          </Route>
+          <Route path="/record" element={<RecordPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/settings/*" element={<SettingsPage />} />
+          <Route path="/" element={<Navigate to="/record" replace />} />
         </IonRouterOutlet>
         <IonTabBar slot="bottom">
           <IonTabButton tab="record" href="/record">
-            <IonIcon aria-hidden="true" icon={ellipseOutline} />
-            <IonLabel>Record</IonLabel>
+            <IonIcon aria-hidden="true" icon={cameraOutline} />
+            <IonLabel>Dashcam</IonLabel>
           </IonTabButton>
           <IonTabButton tab="gallery" href="/gallery">
             <IonIcon aria-hidden="true" icon={playCircleOutline} />
@@ -81,6 +75,7 @@ const App: React.FC = () => (
         </IonTabBar>
       </IonTabs>
     </IonReactRouter>
+    <InstallPrompt />
   </IonApp>
 );
 

@@ -1,2 +1,7 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+/* Pages have no title bar, so keep their content clear of the status bar and notch. */
+ion-content.safe-top {
+  margin-top: var(--ion-safe-area-top, 0);
+}

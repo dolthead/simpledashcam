@@ -1,0 +1,56 @@
+.viewfinder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* "contain" so the preview shows exactly what is being recorded. */
+.viewfinder video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewfinder .status,
+.viewfinder .controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.viewfinder .status {
+  top: 12px;
+}
+
+.viewfinder .controls {
+  bottom: 16px;
+}
+
+.viewfinder .badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewfinder .rec {
+  background: #c5000f;
+}
+
+.viewfinder .error {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  right: 16px;
+  transform: translateY(-50%);
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  text-align: center;
+}
