@@ -111,6 +111,7 @@ const SettingsPage: React.FC = () => {
               Record audio
             </IonToggle>
           </IonItem>
+          <DualCameraCheck disabled={recording} />
 
           <IonListHeader>
             <IonLabel>Recording</IonLabel>
@@ -166,7 +167,7 @@ const SettingsPage: React.FC = () => {
           <IonListHeader>
             <IonLabel>Storage</IonLabel>
           </IonListHeader>
-          <IonItem>
+          <IonItem lines="none">
             <IonLabel className="ion-text-wrap">
               <p>
                 {settings.maxClips} clips need about {formatBytes(needed)}.
@@ -187,12 +188,11 @@ const SettingsPage: React.FC = () => {
             </IonLabel>
           </IonItem>
         </IonList>
-        <div className="ion-padding">
+        <div className="ion-margin-horizontal">
           <IonButton expand="block" color="danger" fill="outline" onClick={confirmDeleteAll}>
             Delete unlocked clips
           </IonButton>
         </div>
-        <DualCameraCheck disabled={recording} />
       </IonContent>
     </IonPage>
   );

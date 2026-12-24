@@ -10,16 +10,33 @@ ion-tab-bar ion-tab-button {
   transition: all 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   /* White in light mode, as in the original; follows the theme in dark mode. */
   --background: var(--ion-background-color, #fff);
-  --color: #a7a7a7 !important;
+  --color: var(--ion-color-contrast) !important;
 }
 
 ion-tab-bar ion-tab-button.tab-selected {
-  --background: var(--ion-color-primary);
-  --color: #fff !important;
+  --background: var(--ion-color-primary-shade);
+  --color: var(--ion-color-light-contrast) !important;
   --color-focused: #fff;
   --color-selected: #fff;
 }
 
 ion-tab-bar ion-tab-button ion-label {
   letter-spacing: 0.5px;
+}
+
+/* Icon and text 50% larger than Ionic's defaults, which differ by platform. */
+ion-tab-bar ion-tab-button.md {
+  font-size: 18px; /* default 12px */
+}
+
+ion-tab-bar ion-tab-button.md ion-icon {
+  font-size: 33px; /* default 22px */
+}
+
+ion-tab-bar ion-tab-button.ios {
+  font-size: 15px; /* default 10px */
+}
+
+ion-tab-bar ion-tab-button.ios ion-icon {
+  font-size: 36px; /* default 24px */
 }

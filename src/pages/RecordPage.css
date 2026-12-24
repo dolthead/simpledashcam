@@ -54,3 +54,16 @@
   color: #fff;
   text-align: center;
 }
+
+ion-fab-button::part(native) {
+  background: var(--ion-color-light);
+  color: var(--ion-color-light-contrast);
+  scale: 1.2;
+  top: 8px;
+  right: 8px;
+  opacity: 0.7;
+}
+
+ion-button::part(native) {
+  opacity: 0.7;
+}

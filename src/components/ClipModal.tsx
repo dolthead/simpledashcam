@@ -45,7 +45,7 @@ const Player: React.FC<{ clip: ClipMeta; onDelete: Props['onDelete'] }> = ({ cli
   return (
     <>
       {loaded ? (
-        <video src={loaded.url} controls autoPlay muted playsInline style={{ width: '100%', maxHeight: '65vh' }} />
+        <video src={loaded.url} controls autoPlay muted playsInline style={{ width: '100%', maxHeight: '45vh' }} />
       ) : (
         <div className="ion-text-center ion-padding">
           {loaded === null ? 'This clip is no longer available.' : <IonSpinner />}
@@ -58,7 +58,7 @@ const Player: React.FC<{ clip: ClipMeta; onDelete: Props['onDelete'] }> = ({ cli
         <IonIcon slot="start" icon={downloadOutline} />
         Save to device
       </IonButton>
-      <IonButton expand="block" color="warning" onClick={() => void setLocked(clip.id, !clip.locked)}>
+      <IonButton expand="block" fill="outline" onClick={() => void setLocked(clip.id, !clip.locked)} className="ion-margin-vertical">
         <IonIcon slot="start" icon={clip.locked ? lockClosed : lockOpenOutline} />
         {clip.locked ? 'Unlock' : 'Lock'}
       </IonButton>
@@ -71,7 +71,7 @@ const Player: React.FC<{ clip: ClipMeta; onDelete: Props['onDelete'] }> = ({ cli
 };
 
 const ClipModal: React.FC<Props> = ({ clip, onClose, onDelete }) => (
-  <IonModal isOpen={!!clip} onDidDismiss={onClose}>
+  <IonModal isOpen={!!clip} onDidDismiss={onClose} breakpoints={[0, 0.90]} initialBreakpoint={0.90} handleBehavior="none">
     <IonHeader>
       <IonToolbar>
         <IonTitle>{clip && formatTime(clip.startedAt)}</IonTitle>
@@ -80,7 +80,9 @@ const ClipModal: React.FC<Props> = ({ clip, onClose, onDelete }) => (
         </IonButtons>
       </IonToolbar>
     </IonHeader>
-    <IonContent className="ion-padding">{clip && <Player clip={clip} onDelete={onDelete} />}</IonContent>
+    <IonContent className="ion-padding">
+      {clip && <Player clip={clip} onDelete={onDelete} />}
+    </IonContent>
   </IonModal>
 );
 

@@ -76,7 +76,8 @@ const GalleryPage: React.FC = () => {
                   <IonButton
                     slot="end"
                     fill="clear"
-                    color={clip.locked ? 'navy' : 'medium'}
+                    size="large"
+                    color={clip.locked ? 'navy' : '--var(--ion-color-contrast)'}
                     aria-label={clip.locked ? 'Unlock clip' : 'Lock clip'}
                     onClick={(e) => {
                       e.stopPropagation();
