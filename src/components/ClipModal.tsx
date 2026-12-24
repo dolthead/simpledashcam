@@ -11,9 +11,10 @@ import {
 } from '@ionic/react';
 import { downloadOutline, lockClosed, lockOpenOutline, trashOutline } from 'ionicons/icons';
 import { useEffect, useState } from 'react';
+import { describeVideo } from '../lib/describeVideo';
 import { getVideo, setLocked, type ClipMeta } from '../lib/clipStore';
 import { formatBytes, formatTime } from '../lib/format';
-import { clipFile, saveClip } from '../lib/saveClip';
+import { clipFile, playableVideo, saveClip } from '../lib/saveClip';
 
 interface Props {
   clip: ClipMeta | undefined;
@@ -25,15 +26,20 @@ const Player: React.FC<{ clip: ClipMeta; onDelete: Props['onDelete'] }> = ({ cli
   // Loaded up front so that Save can share it directly from the tap.
   const [loaded, setLoaded] = useState<{ file: File; url: string } | null>();
 
+  const [problem, setProblem] = useState('');
+
   useEffect(() => {
     let url = '';
     let cancelled = false;
-    void getVideo(clip.id).then((video) => {
+    const load = async () => {
+      const stored = await getVideo(clip.id);
+      const video = stored && (await playableVideo(stored));
       if (cancelled) return;
       if (!video) return setLoaded(null);
       url = URL.createObjectURL(video);
       setLoaded({ file: clipFile(clip, video), url });
-    });
+    };
+    load().catch((error: Error) => setProblem(`Could not read this clip: ${error.name} ${error.message}`));
     return () => {
       cancelled = true;
       URL.revokeObjectURL(url);
@@ -45,16 +51,38 @@ const Player: React.FC<{ clip: ClipMeta; onDelete: Props['onDelete'] }> = ({ cli
   return (
     <>
       {loaded ? (
-        <video src={loaded.url} controls autoPlay muted playsInline style={{ width: '100%', maxHeight: '45vh' }} />
+        <video
+          src={loaded.url}
+          controls
+          autoPlay
+          muted
+          playsInline
+          style={{ width: '100%', maxHeight: '45vh' }}
+          onError={(e) => {
+            const { error } = e.currentTarget;
+            const summary = `This clip won’t play: error ${error?.code} ${error?.message ?? ''} (${clip.mimeType}, ${clip.width}×${clip.height}, ${loaded.file.size} bytes)`;
+            setProblem(summary);
+            void describeVideo(loaded.file).then((details) => setProblem(`${summary}; ${details}`));
+          }}
+        />
       ) : (
         <div className="ion-text-center ion-padding">
-          {loaded === null ? 'This clip is no longer available.' : <IonSpinner />}
+          {loaded === null ? 'This clip is no longer available.' : !problem && <IonSpinner />}
         </div>
       )}
+      {problem && <p role="alert">{problem}</p>}
       <p>
         {clip.width}×{clip.height} · {formatBytes(clip.size)}
       </p>
-      <IonButton expand="block" disabled={!loaded} onClick={() => void saveClip(loaded!.file)}>
+      <IonButton
+        expand="block"
+        disabled={!loaded}
+        onClick={() =>
+          void saveClip(loaded!.file).catch((error: Error) =>
+            setProblem(`Could not share this clip: ${error.name} ${error.message}`),
+          )
+        }
+      >
         <IonIcon slot="start" icon={downloadOutline} />
         Save to device
       </IonButton>

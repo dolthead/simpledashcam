@@ -15,7 +15,7 @@ export interface Settings {
 export const SETTINGS_KEY = 'wdashcam.settings';
 
 const defaults: Settings = {
-  resolution: 'max',
+  resolution: '1080',
   quality: 'standard',
   camera: 'environment',
   audio: false,

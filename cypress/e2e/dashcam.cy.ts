@@ -76,7 +76,7 @@ describe('dash cam', () => {
 
   it('shows settings', () => {
     open('/settings');
-    cy.contains('Highest available');
+    cy.contains('1080p');
     cy.contains('3 clips need about');
   });
 });

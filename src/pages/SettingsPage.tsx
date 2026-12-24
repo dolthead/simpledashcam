@@ -14,7 +14,6 @@ import {
   useIonViewWillEnter,
 } from '@ionic/react';
 import { useState } from 'react';
-import DualCameraCheck from '../components/DualCameraCheck';
 import { deleteUnlocked, rotate } from '../lib/clipStore';
 import { formatBytes } from '../lib/format';
 import { recorder, useRecorder } from '../lib/recorder';
@@ -85,7 +84,7 @@ const SettingsPage: React.FC = () => {
               value={settings.resolution}
               onIonChange={(e) => changeCamera({ resolution: e.detail.value })}
             >
-              <IonSelectOption value="max">Highest available</IonSelectOption>
+              <IonSelectOption value="max">Best available</IonSelectOption>
               <IonSelectOption value="1080">1080p</IonSelectOption>
               <IonSelectOption value="720">720p</IonSelectOption>
             </IonSelect>
@@ -111,7 +110,6 @@ const SettingsPage: React.FC = () => {
               Record audio
             </IonToggle>
           </IonItem>
-          <DualCameraCheck disabled={recording} />
 
           <IonListHeader>
             <IonLabel>Recording</IonLabel>

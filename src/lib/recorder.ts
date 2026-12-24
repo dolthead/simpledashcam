@@ -43,7 +43,9 @@ const MIME_TYPES = [
 ];
 
 const SIZES = {
-  max: { width: 7680, height: 4320 },
+  // Capped at 4K: asked for more, a phone may offer a 4:3 mode that is too big
+  // for H.264 players to decode.
+  max: { width: 3840, height: 2160 },
   '1080': { width: 1920, height: 1080 },
   '720': { width: 1280, height: 720 },
 };
@@ -189,7 +191,7 @@ function startSegment(): Segment {
     session,
     startedAt,
     updatedAt: startedAt,
-    mimeType,
+    mimeType: mimeType.split(';')[0],
     width,
     height,
     locked: false,
@@ -204,7 +206,7 @@ function startSegment(): Segment {
   recorder.ondataavailable = (e) => {
     if (!e.data.size) return;
     chunks.push(e.data);
-    clip.mimeType = recorder.mimeType || mimeType;
+    clip.mimeType = (recorder.mimeType || mimeType).split(';')[0];
     clip.updatedAt = Date.now();
     // Only a backup, so a failure here (such as a full disk) is left for save() to handle.
     addChunk({ ...clip }, chunks.length, e.data).catch((error) => console.warn(error));

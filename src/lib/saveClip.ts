@@ -1,5 +1,15 @@
 import type { ClipMeta } from './clipStore';
 
+/**
+ * Readies a stored clip for the player and share sheet. The bytes are copied into
+ * memory rather than handed over from the database, and the type is reduced to
+ * "video/mp4" or "video/webm": Safari labels its recordings with a codec level
+ * (avc1.42000a) far below what is actually in the file.
+ */
+export async function playableVideo(video: Blob) {
+  return new Blob([await video.arrayBuffer()], { type: video.type.split(';')[0] });
+}
+
 export function clipFile(clip: ClipMeta, video: Blob) {
   const extension = clip.mimeType.includes('mp4') ? 'mp4' : 'webm';
   const stamp = new Date(clip.startedAt - new Date().getTimezoneOffset() * 60_000)
@@ -21,19 +31,16 @@ function download(file: File) {
 }
 
 /**
- * Web apps can't write to the photo library directly. On phones the share sheet
- * offers "Save Video"; elsewhere the file is downloaded.
+ * Web apps can't write to the photo library directly. The share sheet offers
+ * "Save Video" on phones; where files can't be shared, the file is downloaded.
  * Call directly from a tap, with the file already loaded, or sharing is refused.
+ * Rejects if sharing fails for any reason but the user closing the sheet.
  */
 export async function saveClip(file: File) {
-  const touch = matchMedia('(pointer: coarse)').matches;
-  if (touch && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return;
-    } catch (error) {
-      if ((error as Error).name === 'AbortError') return;
-    }
+  if (!navigator.canShare?.({ files: [file] })) return download(file);
+  try {
+    await navigator.share({ files: [file] });
+  } catch (error) {
+    if ((error as Error).name !== 'AbortError') throw error;
   }
-  download(file);
 }
